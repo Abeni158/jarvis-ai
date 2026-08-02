@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>JARVIS</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="theme-color" content="#05070a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="lockScreen" class="lock-screen hidden">
+  <div class="lock-box">
+    <div class="arc-reactor"></div>
+    <h1>JARVIS</h1>
+    <p>Enter PIN to unlock</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="••••" />
+    <button id="unlockBtn">Unlock</button>
+    <p id="lockError" class="error-text"></p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="reactor-small"></div>
+      <span>JARVIS</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="chat">Chat</button>
+      <button class="tab-btn" data-tab="memory">Memory</button>
+      <button class="tab-btn" data-tab="skills">Skills</button>
+    </nav>
+    <div class="status" id="statusDot" title="Checking status...">●</div>
+  </header>
+
+  <main>
+    <section id="chatTab" class="tab-panel active">
+      <div id="messages" class="messages"></div>
+
+      <div id="thinking" class="thinking hidden">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span id="thinkingLabel">thinking…</span>
+      </div>
+
+      <form id="chatForm" class="chat-input">
+        <button type="button" id="micBtn" title="Voice input">🎤</button>
+        <input id="chatInput" type="text" placeholder="Ask JARVIS anything…" autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <section id="memoryTab" class="tab-panel">
+      <h2>What JARVIS remembers</h2>
+      <p class="hint">Every exchange gets saved here. JARVIS checks this before answering, so it gets sharper the more you use it.</p>
+      <div id="memoryList" class="list"></div>
+    </section>
+
+    <section id="skillsTab" class="tab-panel">
+      <h2>Skill library</h2>
+      <p class="hint">Code JARVIS has written and you've saved becomes a reusable skill. Nothing runs automatically — you always confirm.</p>
+
+      <div id="dailySkillCard" class="daily-skill hidden">
+        <div class="daily-skill-header">🌱 <span>Today's suggested skill</span></div>
+        <div id="dailySkillBody"></div>
+      </div>
+      <button id="checkDailySkillBtn" class="secondary-btn">Check today's suggestion</button>
+
+      <div class="github-row">
+        <span id="githubStatus" class="hint">GitHub sync: checking…</span>
+        <button id="githubPushBtn" class="secondary-btn">⬆ Back up to GitHub</button>
+        <button id="githubPullBtn" class="secondary-btn">⬇ Restore from GitHub</button>
+      </div>
+
+      <div id="skillsList" class="list"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Confirm-before-run modal -->
+<div id="confirmModal" class="modal hidden">
+  <div class="modal-box">
+    <h3>⚠️ Confirm execution</h3>
+    <p>JARVIS wants to run this <span id="confirmLang"></span> code locally on this machine:</p>
+    <pre id="confirmCode" class="code-preview"></pre>
+    <div class="modal-actions">
+      <button id="confirmRun" class="danger">Run it</button>
+      <button id="confirmCancel">Cancel</button>
+      <button id="confirmSave">Save as skill (don't run)</button>
+    </div>
+    <div id="execResult" class="exec-result hidden"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

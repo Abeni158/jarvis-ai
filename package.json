@@ -1,0 +1,20 @@
+{
+  "name": "jarvis-ai",
+  "version": "2.0.0",
+  "description": "Local Jarvis-style AI assistant with memory, self-built skill library, and multi-provider fallback",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5",
+    "node-fetch": "^2.7.0",
+    "bcryptjs": "^2.4.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
